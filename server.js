@@ -881,7 +881,10 @@ async function iniciarWhatsApp() {
     cancelarReconexaoWhatsApp();
     const authDir = controleWhatsApp.authDir;
     const { state, saveCreds } = await useMultiFileAuthState(authDir);
+    const version = [2, 3000, 1056491763];
+    console.log("Versão do protocolo WhatsApp:", version.join("."));
     const socket = makeWASocket({
+      version,
       auth: state,
       logger: pino({ level: "silent" }),
       browser: Browsers.ubuntu("Chrome"),
